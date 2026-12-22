@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 
 void main() {
@@ -11,11 +12,11 @@ class PrimerPasoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'PrimerPaso',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
-      home: const Scaffold(body: Center(child: Text('PrimerPaso'))),
+      routerConfig: appRouter,
     );
   }
 }
