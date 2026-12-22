@@ -37,7 +37,7 @@ class BienvenidaView extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 44, 20, 0),
-            child: Text('PrimerPaso',
+            child: Text('primerpaso',
                 style: AppText.display(26,
                     weight: FontWeight.w700, spacing: -0.5, color: AppColors.accent)),
           ),

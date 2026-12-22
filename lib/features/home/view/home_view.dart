@@ -38,7 +38,7 @@ class HomeView extends StatelessWidget {
                     child: Row(children: [
                       const Icon(Icons.search_rounded, size: 18, color: AppColors.textMuted),
                       const SizedBox(width: 8),
-                      Text('Buscar o preguntar a PrimerPaso',
+                      Text('Pregúntale a PrimerPaso',
                           overflow: TextOverflow.ellipsis,
                           style: AppText.body(14, color: AppColors.textMuted)),
                     ]),
@@ -78,8 +78,8 @@ class HomeView extends StatelessWidget {
                 Pill(vm.monedas[i],
                     selected: i == 0,
                     outlined: true,
-                    // Solo USD navega, igual que el prototipo.
-                    onTap: vm.monedas[i] == 'USD' ? () => context.go(Routes.cuenta) : null),
+                    // El diseño abre Cuenta con USD, EUR o BOB (PENDIENTE: cuenta por moneda).
+                    onTap: i == 0 ? null : () => context.go(Routes.cuenta)),
                 const SizedBox(width: 8),
               ],
             ]),
@@ -110,9 +110,12 @@ class HomeView extends StatelessWidget {
                       ]),
                       const SizedBox(height: 10),
                       Row(children: [
-                        // PENDIENTE: "Mover $120" no tiene acción definida.
-                        const Pill(r'Mover $120',
-                            bg: AppColors.violet, fg: AppColors.bg, height: 32, bold: true),
+                        Pill(r'Mover $120',
+                            bg: AppColors.violet,
+                            fg: AppColors.bg,
+                            height: 32,
+                            bold: true,
+                            onTap: () => context.go(Routes.meta)),
                         const SizedBox(width: 8),
                         GestureDetector(
                           onTap: vm.descartarSugerencia,

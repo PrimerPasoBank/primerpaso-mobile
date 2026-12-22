@@ -42,7 +42,7 @@ class EnvioOkView extends StatelessWidget {
           ('Enviaste', infoText(r'$150,00')),
           ('Comisión', infoText(r'$0,00')),
           ('Concepto', infoText('Cena del viernes')),
-          ('Referencia', infoText('NV-82K4-19QF')),
+          ('Referencia', infoText('PP-82K4-19QF')),
         ]),
       ]),
     );

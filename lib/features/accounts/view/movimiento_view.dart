@@ -45,8 +45,10 @@ class MovimientoView extends StatelessWidget {
           ('Bs cobrados', infoText('Bs 295,75 · 1 USD = 6,91')),
         ]),
         const SizedBox(height: 14),
-        const Row(children: [
-          Expanded(child: _Accion('Dividir gasto', Icons.call_split_rounded)),
+        Row(children: [
+          Expanded(
+              child: _Accion('Dividir gasto', Icons.call_split_rounded,
+                  onTap: () => context.go(Routes.cobrar))),
           SizedBox(width: 10),
           Expanded(child: _Accion('Adjuntar recibo', Icons.attach_file_rounded)),
         ]),
@@ -59,20 +61,26 @@ class MovimientoView extends StatelessWidget {
           ], size: 13),
         ),
         const SizedBox(height: 16),
-        // PENDIENTE: destino de "Reportar un problema".
-        Text('Reportar un problema', style: AppText.body(14, color: AppColors.danger)),
+        GestureDetector(
+          onTap: () => context.go(Routes.asistente),
+          child: Text('Reportar un problema',
+              style: AppText.body(14, color: AppColors.danger)),
+        ),
       ]),
     );
   }
 }
 
 class _Accion extends StatelessWidget {
-  const _Accion(this.label, this.icon);
+  const _Accion(this.label, this.icon, {this.onTap});
   final String label;
   final IconData icon;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => GestureDetector(
+        onTap: onTap,
+        child: Container(
         height: 52,
         decoration: BoxDecoration(
             color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(16)),
@@ -81,5 +89,5 @@ class _Accion extends StatelessWidget {
           const SizedBox(width: 6),
           Text(label, style: AppText.body(13)),
         ]),
-      );
+      ));
 }

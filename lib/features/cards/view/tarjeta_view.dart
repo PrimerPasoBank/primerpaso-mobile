@@ -33,7 +33,7 @@ class TarjetaView extends StatelessWidget {
                   color: AppColors.accent, borderRadius: BorderRadius.circular(24)),
               child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('PrimerPaso',
+                  Text('primerpaso',
                       style: AppText.display(22,
                           weight: FontWeight.w700, spacing: -0.5, color: AppColors.bg)),
                   Container(
