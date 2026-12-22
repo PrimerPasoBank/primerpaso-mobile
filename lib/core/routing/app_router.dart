@@ -17,6 +17,10 @@ import '../../features/payments/view/enviar_view.dart';
 import '../../features/insights/view/analisis_view.dart';
 import '../../features/insights/view/inversiones_view.dart';
 import '../../features/insights/view/meta_view.dart';
+import '../../features/assistant/view/asistente_view.dart';
+import '../../features/notifications/view/notificaciones_view.dart';
+import '../../features/profile/view/ajustes_view.dart';
+import '../../features/profile/view/perfil_view.dart';
 import 'routes.dart';
 
 /// Sin transición entre pantallas, como en el prototipo.
@@ -45,5 +49,9 @@ final appRouter = GoRouter(
     _r(Routes.analisis, () => const AnalisisView()),
     _r(Routes.meta, () => const MetaView()),
     _r(Routes.inversiones, () => const InversionesView()),
+    _r(Routes.asistente, () => const AsistenteView()),
+    _r(Routes.notificaciones, () => const NotificacionesView()),
+    _r(Routes.perfil, () => const PerfilView()),
+    _r(Routes.ajustes, () => const AjustesView()),
   ],
 );
