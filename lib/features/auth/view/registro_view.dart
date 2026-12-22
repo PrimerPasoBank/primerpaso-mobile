@@ -19,7 +19,8 @@ class RegistroView extends StatelessWidget {
       child: Consumer<RegistroViewModel>(
         builder: (context, vm, _) => AppScreen(
           bottom: PrimaryButton(
-              label: 'Continuar', onTap: () => context.go(Routes.codigo)),
+              label: 'Continuar',
+              onTap: () => vm.valido ? context.go(Routes.codigo) : vm.intentar()),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             TopBar(title: 'Crear cuenta', onBack: () => context.go(Routes.bienvenida)),
             const SizedBox(height: 16),
@@ -28,18 +29,26 @@ class RegistroView extends StatelessWidget {
             Text('Tarda menos de 3 minutos. Solo necesitas tu carnet de identidad.',
                 style: AppText.body(15, height: 1.5, color: AppColors.textMuted)),
             const SizedBox(height: 22),
-            const AppTextField(label: 'Nombre completo'),
+            AppTextField(
+                label: 'Nombre completo',
+                hint: 'Nombre y apellido',
+                errorText: vm.errorNombre,
+                onChanged: vm.setNombre),
             const SizedBox(height: 16),
-            const AppTextField(
+            AppTextField(
                 label: 'Correo electrónico',
                 hint: 'tu@correo.com',
-                keyboardType: TextInputType.emailAddress),
+                keyboardType: TextInputType.emailAddress,
+                errorText: vm.errorCorreo,
+                onChanged: vm.setCorreo),
             const SizedBox(height: 16),
-            const AppTextField(
+            AppTextField(
                 label: 'Teléfono',
                 hint: '7XX XXXXX',
                 prefix: '+591',
-                keyboardType: TextInputType.phone),
+                keyboardType: TextInputType.phone,
+                errorText: vm.errorTelefono,
+                onChanged: vm.setTelefono),
             const SizedBox(height: 16),
             AppCheck(
               value: vm.aceptaTerminos,
@@ -47,6 +56,7 @@ class RegistroView extends StatelessWidget {
               child: Text('Acepto los términos y la política de privacidad.',
                   style: AppText.body(13, height: 1.45, color: AppColors.textMuted)),
             ),
+            if (vm.errorTerminos != null) ErrorLine(vm.errorTerminos!),
           ]),
         ),
       ),
