@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/theme/app_theme.dart';
+
 void main() {
   runApp(const PrimerPasoApp());
 }
@@ -9,9 +11,11 @@ class PrimerPasoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'PrimerPaso',
-      home: Scaffold(body: Center(child: Text('PrimerPaso'))),
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.dark,
+      home: const Scaffold(body: Center(child: Text('PrimerPaso'))),
     );
   }
 }
