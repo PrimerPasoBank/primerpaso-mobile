@@ -6,6 +6,10 @@ import '../../features/auth/view/codigo_view.dart';
 import '../../features/auth/view/pin_view.dart';
 import '../../features/auth/view/registro_view.dart';
 import '../../features/home/view/home_view.dart';
+import '../../features/accounts/view/anadir_view.dart';
+import '../../features/accounts/view/cambio_view.dart';
+import '../../features/accounts/view/cuenta_view.dart';
+import '../../features/accounts/view/movimiento_view.dart';
 import 'routes.dart';
 
 /// Sin transición entre pantallas, como en el prototipo.
@@ -23,5 +27,9 @@ final appRouter = GoRouter(
     _r(Routes.codigo, () => const CodigoView()),
     _r(Routes.pin, () => const PinView()),
     _r(Routes.home, () => const HomeView()),
+    _r(Routes.cuenta, () => const CuentaView()),
+    _r(Routes.movimiento, () => const MovimientoView()),
+    _r(Routes.anadir, () => const AnadirView()),
+    _r(Routes.cambio, () => const CambioView()),
   ],
 );
