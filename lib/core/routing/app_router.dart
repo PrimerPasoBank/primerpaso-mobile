@@ -27,6 +27,13 @@ import '../../features/loans/view/prestamo_ok_view.dart';
 import '../../features/loans/view/prestamo_revisar_view.dart';
 import '../../features/loans/view/prestamo_sim_view.dart';
 import '../../features/loans/view/prestamos_view.dart';
+import '../../features/auth/view/codigo_error_view.dart';
+import '../../features/auth/view/pin_bloqueado_view.dart';
+import '../../features/loans/view/prestamo_rechazado_view.dart';
+import '../../features/payments/view/enviando_view.dart';
+import '../../features/payments/view/envio_saldo_view.dart';
+import '../../features/states/view/cargando_view.dart';
+import '../../features/states/view/sin_conexion_view.dart';
 import 'routes.dart';
 
 /// Sin transición entre pantallas, como en el prototipo.
@@ -72,5 +79,13 @@ final appRouter = GoRouter(
           _page(PrestamoOkView(simulacion: state.extra as SimulacionPrestamo?)),
     ),
     _r(Routes.miPrestamo, () => const MiPrestamoView()),
+    // Estados y validaciones (PENDIENTE: disparadores reales en cada flujo).
+    _r(Routes.cargando, () => const CargandoView()),
+    _r(Routes.sinConexion, () => const SinConexionView()),
+    _r(Routes.enviando, () => const EnviandoView()),
+    _r(Routes.envioSaldo, () => const EnvioSaldoView()),
+    _r(Routes.codigoError, () => const CodigoErrorView()),
+    _r(Routes.pinBloqueado, () => const PinBloqueadoView()),
+    _r(Routes.prestamoRechazado, () => const PrestamoRechazadoView()),
   ],
 );
