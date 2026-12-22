@@ -21,6 +21,12 @@ import '../../features/assistant/view/asistente_view.dart';
 import '../../features/notifications/view/notificaciones_view.dart';
 import '../../features/profile/view/ajustes_view.dart';
 import '../../features/profile/view/perfil_view.dart';
+import '../../features/loans/model/simulacion.dart';
+import '../../features/loans/view/mi_prestamo_view.dart';
+import '../../features/loans/view/prestamo_ok_view.dart';
+import '../../features/loans/view/prestamo_revisar_view.dart';
+import '../../features/loans/view/prestamo_sim_view.dart';
+import '../../features/loans/view/prestamos_view.dart';
 import 'routes.dart';
 
 /// Sin transición entre pantallas, como en el prototipo.
@@ -53,5 +59,18 @@ final appRouter = GoRouter(
     _r(Routes.notificaciones, () => const NotificacionesView()),
     _r(Routes.perfil, () => const PerfilView()),
     _r(Routes.ajustes, () => const AjustesView()),
+    _r(Routes.prestamos, () => const PrestamosView()),
+    _r(Routes.prestamoSim, () => const PrestamoSimView()),
+    GoRoute(
+      path: Routes.prestamoRevisar,
+      pageBuilder: (_, state) => _page(
+          PrestamoRevisarView(simulacion: state.extra as SimulacionPrestamo?)),
+    ),
+    GoRoute(
+      path: Routes.prestamoOk,
+      pageBuilder: (_, state) =>
+          _page(PrestamoOkView(simulacion: state.extra as SimulacionPrestamo?)),
+    ),
+    _r(Routes.miPrestamo, () => const MiPrestamoView()),
   ],
 );
