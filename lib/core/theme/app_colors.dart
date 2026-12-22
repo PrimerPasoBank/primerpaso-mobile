@@ -25,5 +25,6 @@ class AppColors {
   static const dangerText = Color(0xFFE3C2BF);
   static const orange = Color(0xFFFFB86B);
   static const mint = Color(0xFF7CF5D3);
+  static const skeleton = Color(0xFF1A1E27);
   static const qrText = Color(0xFF4A5262);
 }

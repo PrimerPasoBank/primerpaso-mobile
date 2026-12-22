@@ -493,3 +493,86 @@ class SuccessBadge extends StatelessWidget {
         ),
       );
 }
+
+/// Mensaje de error de validación (ícono + texto, color de peligro).
+class ErrorLine extends StatelessWidget {
+  const ErrorLine(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Semantics(
+          liveRegion: true,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Icon(Icons.error_outline_rounded, size: 14, color: AppColors.danger),
+            const SizedBox(width: 6),
+            Expanded(child: Text(text, style: AppText.body(12, color: AppColors.danger))),
+          ]),
+        ),
+      );
+}
+
+/// Placeholder pulsante de carga (skeleton).
+class Skeleton extends StatefulWidget {
+  const Skeleton({super.key, this.width, required this.height, this.radius = 8});
+  final double? width;
+  final double height, radius;
+
+  @override
+  State<Skeleton> createState() => _SkeletonState();
+}
+
+class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Respeta "reducir movimiento": sin animación si el sistema lo pide.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.stop();
+    } else if (!_started) {
+      _c.repeat(reverse: true);
+      _started = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (_, _) => Opacity(
+          opacity: 1 - 0.55 * _c.value,
+          child: Container(
+            width: widget.width,
+            height: widget.height,
+            decoration: BoxDecoration(
+                color: AppColors.skeleton,
+                borderRadius: BorderRadius.circular(widget.radius)),
+          ),
+        ),
+      );
+}
+
+/// Círculo grande con ícono para pantallas de estado (éxito, error, etc.).
+class StatusIcon extends StatelessWidget {
+  const StatusIcon(this.icon, {super.key, this.bg = AppColors.dangerSoft, this.fg = AppColors.danger});
+  final IconData icon;
+  final Color bg, fg;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: 96,
+        height: 96,
+        decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+        child: Icon(icon, size: 44, color: fg),
+      );
+}

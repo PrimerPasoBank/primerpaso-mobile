@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text.dart';
+import 'widgets.dart';
 
 /// Campo de texto con etiqueta superior (alto 52, radio 16).
 class AppTextField extends StatelessWidget {
@@ -16,7 +17,9 @@ class AppTextField extends StatelessWidget {
     this.height = 52,
     this.radius = 16,
     this.onChanged,
+    this.errorText,
   });
+  final String? errorText;
   final String label;
   final String? hint;
   final TextEditingController? controller;
@@ -43,10 +46,12 @@ class AppTextField extends StatelessWidget {
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(radius),
-              borderSide: const BorderSide(color: AppColors.border)),
+              borderSide: BorderSide(
+                  color: errorText == null ? AppColors.border : AppColors.danger)),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(radius),
-              borderSide: const BorderSide(color: AppColors.accent)),
+              borderSide: BorderSide(
+                  color: errorText == null ? AppColors.accent : AppColors.danger)),
         ),
       ),
     );
@@ -71,6 +76,7 @@ class AppTextField extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(child: field),
         ]),
+      if (errorText != null) ErrorLine(errorText!),
     ]);
   }
 }
