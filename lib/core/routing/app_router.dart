@@ -10,6 +10,10 @@ import '../../features/accounts/view/anadir_view.dart';
 import '../../features/accounts/view/cambio_view.dart';
 import '../../features/accounts/view/cuenta_view.dart';
 import '../../features/accounts/view/movimiento_view.dart';
+import '../../features/cards/view/tarjeta_view.dart';
+import '../../features/payments/view/cobrar_view.dart';
+import '../../features/payments/view/envio_ok_view.dart';
+import '../../features/payments/view/enviar_view.dart';
 import 'routes.dart';
 
 /// Sin transición entre pantallas, como en el prototipo.
@@ -31,5 +35,9 @@ final appRouter = GoRouter(
     _r(Routes.movimiento, () => const MovimientoView()),
     _r(Routes.anadir, () => const AnadirView()),
     _r(Routes.cambio, () => const CambioView()),
+    _r(Routes.enviar, () => const EnviarView()),
+    _r(Routes.envioOk, () => const EnvioOkView()),
+    _r(Routes.cobrar, () => const CobrarView()),
+    _r(Routes.tarjeta, () => const TarjetaView()),
   ],
 );
