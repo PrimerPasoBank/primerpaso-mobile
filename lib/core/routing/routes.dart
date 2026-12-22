@@ -26,4 +26,11 @@ class Routes {
   static const prestamoRevisar = '/prestamos/revisar';
   static const prestamoOk = '/prestamos/aprobado';
   static const miPrestamo = '/prestamos/mio';
+  static const cargando = '/estado/cargando';
+  static const sinConexion = '/estado/sin-conexion';
+  static const enviando = '/enviando';
+  static const envioSaldo = '/enviar/saldo-insuficiente';
+  static const codigoError = '/codigo/error';
+  static const pinBloqueado = '/pin/bloqueado';
+  static const prestamoRechazado = '/prestamos/rechazado';
 }

@@ -37,39 +37,65 @@ class PinView extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: i < vm.cantidad ? AppColors.accent : Colors.transparent,
-                      border: Border.all(color: AppColors.accent, width: 2),
+                      border: Border.all(
+                          color: vm.bloqueado || vm.hayError
+                              ? AppColors.danger
+                              : AppColors.accent,
+                          width: 2),
                     ),
                   ),
               ]),
               const SizedBox(height: 14),
-              if (vm.completo)
-                GestureDetector(
-                  onTap: () => context.go(Routes.home),
-                  child: Container(
-                    height: 36,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                        color: AppColors.accentSoft,
-                        borderRadius: BorderRadius.circular(18)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Text('Entrar',
-                          style: AppText.body(13,
-                              weight: FontWeight.w600, color: AppColors.accent)),
-                      const Icon(Icons.chevron_right_rounded,
-                          size: 16, color: AppColors.accent),
-                    ]),
-                  ),
-                )
-              else
-                const SizedBox(height: 36),
+              SizedBox(
+                height: 36,
+                child: vm.completo
+                    ? GestureDetector(
+                        onTap: () => context.go(Routes.home),
+                        child: Container(
+                          height: 36,
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          decoration: BoxDecoration(
+                              color: AppColors.accentSoft,
+                              borderRadius: BorderRadius.circular(18)),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            Text('Entrar',
+                                style: AppText.body(13,
+                                    weight: FontWeight.w600, color: AppColors.accent)),
+                            const Icon(Icons.chevron_right_rounded,
+                                size: 16, color: AppColors.accent),
+                          ]),
+                        ),
+                      )
+                    : vm.bloqueado
+                        ? GestureDetector(
+                            onTap: () => context.go(Routes.pinBloqueado),
+                            child: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Text('Cuenta bloqueada · ver qué hacer',
+                                  style: AppText.body(13,
+                                      weight: FontWeight.w600, color: AppColors.danger)),
+                              const Icon(Icons.chevron_right_rounded,
+                                  size: 16, color: AppColors.danger),
+                            ]),
+                          )
+                        : vm.hayError
+                            ? Semantics(
+                                liveRegion: true,
+                                child: Text(vm.error,
+                                    style: AppText.body(13, color: AppColors.danger)),
+                              )
+                            : null,
+              ),
               const Spacer(),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 40),
                 child: _Teclado(vm: vm),
               ),
               const SizedBox(height: 24),
-              Text('¿Olvidaste tu PIN?',
-                  style: AppText.body(14, color: AppColors.accent)),
+              GestureDetector(
+                onTap: () => context.go(Routes.codigo),
+                child: Text('¿Olvidaste tu PIN?',
+                    style: AppText.body(14, color: AppColors.accent)),
+              ),
               const SizedBox(height: 36),
             ]),
           ),
