@@ -3,6 +3,7 @@ class Routes {
   Routes._();
   static const bienvenida = '/bienvenida';
   static const registro = '/registro';
+  static const ingreso = '/ingresar';
   static const codigo = '/codigo';
   static const pin = '/pin';
   static const home = '/inicio';
