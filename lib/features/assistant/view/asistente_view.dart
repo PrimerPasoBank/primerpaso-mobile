@@ -33,10 +33,10 @@ class _AsistenteViewState extends State<AsistenteView> {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                for (final s in vm.sugerencias) ...[
-                  Pill(s, onTap: () => vm.enviar(s)),
-                  const SizedBox(width: 8),
-                ],
+                // Según el diseño, las sugerencias abren Meta y Análisis.
+                Pill(vm.sugerencias[0], onTap: () => context.go(Routes.meta)),
+                const SizedBox(width: 8),
+                Pill(vm.sugerencias[1], onTap: () => context.go(Routes.analisis)),
               ]),
             ),
             const SizedBox(height: 10),

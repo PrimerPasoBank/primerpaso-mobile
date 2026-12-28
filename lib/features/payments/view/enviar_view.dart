@@ -20,7 +20,7 @@ class EnviarView extends StatelessWidget {
       child: Consumer<EnviarViewModel>(
         builder: (context, vm, _) => AppScreen(
           nav: const AppBottomNav(current: Routes.enviar),
-          bottom: PrimaryButton(label: vm.textoBoton, onTap: () => context.go(Routes.envioOk)),
+          bottom: PrimaryButton(label: vm.textoBoton, onTap: () => context.go(Routes.enviando)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             TopBar(
               title: 'Enviar dinero',

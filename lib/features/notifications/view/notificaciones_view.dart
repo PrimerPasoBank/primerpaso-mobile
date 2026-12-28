@@ -62,11 +62,15 @@ class NotificacionesView extends StatelessWidget {
                 Text('iPhone 15 en Santa Cruz, hoy 09:12. ¿Fuiste tú?',
                     style: AppText.body(13, height: 1.4, color: AppColors.dangerText)),
                 const SizedBox(height: 8),
-                // PENDIENTE: acciones de "Fui yo" y "No fui yo, bloquear".
-                const Wrap(spacing: 8, runSpacing: 8, children: [
-                  Pill('Fui yo', bg: AppColors.text, fg: AppColors.bg, height: 32, bold: true),
+                // PENDIENTE: la acción de "Fui yo" no está definida.
+                Wrap(spacing: 8, runSpacing: 8, children: [
+                  const Pill('Fui yo', bg: AppColors.text, fg: AppColors.bg, height: 32, bold: true),
                   Pill('No fui yo, bloquear',
-                      bg: AppColors.danger, fg: AppColors.bg, height: 32, bold: true),
+                      bg: AppColors.danger,
+                      fg: AppColors.bg,
+                      height: 32,
+                      bold: true,
+                      onTap: () => context.go(Routes.pinBloqueado)),
                 ]),
               ]),
             ),

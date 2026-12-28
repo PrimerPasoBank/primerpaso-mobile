@@ -66,7 +66,12 @@ class AnalisisView extends StatelessWidget {
         ],
         const SizedBox(height: 6),
         TipCard(
-          action: const Pill('Revisar', bg: AppColors.violet, fg: AppColors.bg, height: 32, bold: true),
+          action: Pill('Revisar',
+              bg: AppColors.violet,
+              fg: AppColors.bg,
+              height: 32,
+              bold: true,
+              onTap: () => context.go(Routes.asistente)),
           child: rich([
             ('Detectamos ', false),
             ('3 suscripciones', true),

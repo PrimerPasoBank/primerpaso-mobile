@@ -26,10 +26,20 @@ class _PrestamoRevisarViewState extends State<PrestamoRevisarView> {
   Widget build(BuildContext context) {
     final s = widget.simulacion ?? const SimulacionPrestamo(monto: 5000, meses: 24);
     return AppScreen(
-      bottom: PrimaryButton(
-          label: 'Firmar con Face ID',
-          icon: Icons.face_unlock_outlined,
-          onTap: () => context.go(Routes.prestamoOk, extra: s)),
+      bottom: _acepta
+          ? PrimaryButton(
+              label: 'Firmar con Face ID',
+              icon: Icons.face_unlock_outlined,
+              onTap: () => context.go(Routes.prestamoOk, extra: s))
+          : const Column(mainAxisSize: MainAxisSize.min, children: [
+              ErrorLine('Acepta el contrato para firmar'),
+              SizedBox(height: 10),
+              PrimaryButton(
+                  label: 'Firmar con Face ID',
+                  icon: Icons.face_unlock_outlined,
+                  kind: BtnKind.secondary,
+                  onTap: null),
+            ]),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         TopBar(title: 'Revisa y firma', onBack: () => context.go(Routes.prestamoSim)),
         const SizedBox(height: 18),

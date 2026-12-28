@@ -1,8 +1,10 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../api/backend.dart';
 import '../../features/auth/view/bienvenida_view.dart';
 import '../../features/auth/view/codigo_view.dart';
+import '../../features/auth/view/ingreso_view.dart';
 import '../../features/auth/view/pin_view.dart';
 import '../../features/auth/view/registro_view.dart';
 import '../../features/home/view/home_view.dart';
@@ -27,6 +29,13 @@ import '../../features/loans/view/prestamo_ok_view.dart';
 import '../../features/loans/view/prestamo_revisar_view.dart';
 import '../../features/loans/view/prestamo_sim_view.dart';
 import '../../features/loans/view/prestamos_view.dart';
+import '../../features/auth/view/codigo_error_view.dart';
+import '../../features/auth/view/pin_bloqueado_view.dart';
+import '../../features/loans/view/prestamo_rechazado_view.dart';
+import '../../features/payments/view/enviando_view.dart';
+import '../../features/payments/view/envio_saldo_view.dart';
+import '../../features/states/view/cargando_view.dart';
+import '../../features/states/view/sin_conexion_view.dart';
 import 'routes.dart';
 
 /// Sin transición entre pantallas, como en el prototipo.
@@ -35,13 +44,44 @@ Page<void> _page(Widget child) => NoTransitionPage<void>(child: child);
 GoRoute _r(String path, Widget Function() build) =>
     GoRoute(path: path, pageBuilder: (_, _) => _page(build()));
 
-final appRouter = GoRouter(
-  // PENDIENTE: regla de arranque real (sin sesión → bienvenida, con sesión → PIN).
+GoRouter crearRouter(Backend backend) => GoRouter(
   initialLocation: Routes.bienvenida,
+  refreshListenable: backend,
+  redirect: (_, state) {
+    final ruta = state.matchedLocation;
+    if (backend.restaurando) {
+      return ruta == Routes.cargando ? null : Routes.cargando;
+    }
+    final publica = {
+      Routes.bienvenida,
+      Routes.ingreso,
+      Routes.registro,
+      Routes.codigo,
+    }.contains(ruta);
+    if (backend.usuario != null &&
+        (publica || ruta == Routes.cargando || ruta == Routes.pin)) {
+      return Routes.home;
+    }
+    if (backend.usuario == null && !publica) return Routes.bienvenida;
+    if (ruta == Routes.codigo &&
+        state.extra is! ({String email, bool registro})) {
+      return Routes.ingreso;
+    }
+    return null;
+  },
   routes: [
     _r(Routes.bienvenida, () => const BienvenidaView()),
+    _r(Routes.ingreso, () => const IngresoView()),
     _r(Routes.registro, () => const RegistroView()),
-    _r(Routes.codigo, () => const CodigoView()),
+    GoRoute(
+      path: Routes.codigo,
+      pageBuilder: (_, state) {
+        final destino = state.extra as ({String email, bool registro});
+        return _page(
+          CodigoView(email: destino.email, registro: destino.registro),
+        );
+      },
+    ),
     _r(Routes.pin, () => const PinView()),
     _r(Routes.home, () => const HomeView()),
     _r(Routes.cuenta, () => const CuentaView()),
@@ -64,7 +104,8 @@ final appRouter = GoRouter(
     GoRoute(
       path: Routes.prestamoRevisar,
       pageBuilder: (_, state) => _page(
-          PrestamoRevisarView(simulacion: state.extra as SimulacionPrestamo?)),
+        PrestamoRevisarView(simulacion: state.extra as SimulacionPrestamo?),
+      ),
     ),
     GoRoute(
       path: Routes.prestamoOk,
@@ -72,5 +113,13 @@ final appRouter = GoRouter(
           _page(PrestamoOkView(simulacion: state.extra as SimulacionPrestamo?)),
     ),
     _r(Routes.miPrestamo, () => const MiPrestamoView()),
+    // Estados y validaciones (PENDIENTE: disparadores reales en cada flujo).
+    _r(Routes.cargando, () => const CargandoView()),
+    _r(Routes.sinConexion, () => const SinConexionView()),
+    _r(Routes.enviando, () => const EnviandoView()),
+    _r(Routes.envioSaldo, () => const EnvioSaldoView()),
+    _r(Routes.codigoError, () => const CodigoErrorView()),
+    _r(Routes.pinBloqueado, () => const PinBloqueadoView()),
+    _r(Routes.prestamoRechazado, () => const PrestamoRechazadoView()),
   ],
 );

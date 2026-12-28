@@ -33,7 +33,7 @@ class CobrarView extends StatelessWidget {
             const SizedBox(height: 12),
             Text('Ana Morales',
                 style: AppText.body(16, weight: FontWeight.w700, color: AppColors.bg)),
-            Text('nova.me/anamorales',
+            Text('primerpaso.me/anamorales',
                 style: AppText.body(13, color: AppColors.qrText)),
           ]),
         ),

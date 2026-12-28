@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/format/money.dart';
 import '../../../core/routing/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
@@ -24,7 +25,9 @@ class AnadirView extends StatelessWidget {
       create: (_) => AnadirViewModel(),
       child: Consumer<AnadirViewModel>(
         builder: (context, vm, _) => AppScreen(
-          bottom: PrimaryButton(label: vm.textoBoton, onTap: () => context.go(Routes.cuenta)),
+          bottom: vm.valido
+              ? PrimaryButton(label: vm.textoBoton, onTap: () => context.go(Routes.cuenta))
+              : const PrimaryButton(label: 'Revisa el monto', onTap: null, kind: BtnKind.secondary),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             TopBar(title: 'Añadir dinero', onBack: () => context.go(Routes.home)),
             const SizedBox(height: 22),
@@ -32,15 +35,21 @@ class AnadirView extends StatelessWidget {
               child: Column(children: [
                 Text('Monto', style: AppText.body(13, color: AppColors.textMuted)),
                 const SizedBox(height: 10),
-                Text('\$${vm.monto}', style: AppText.display(60, spacing: -2, height: 1)),
+                Text(formatWhole(vm.monto),
+                    style: AppText.display(60,
+                        spacing: -2,
+                        height: 1,
+                        color: vm.valido ? AppColors.text : AppColors.danger)),
+                if (vm.error != null) ErrorLine(vm.error!),
                 const SizedBox(height: 10),
-                // PENDIENTE: los chips no modifican el monto en el prototipo.
-                const Row(mainAxisSize: MainAxisSize.min, children: [
-                  Pill(r'+$50', height: 32),
-                  SizedBox(width: 8),
-                  Pill(r'+$100', height: 32),
-                  SizedBox(width: 8),
-                  Pill(r'+$500', height: 32),
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  Pill(r'+$50', height: 32, onTap: () => vm.sumar(50)),
+                  const SizedBox(width: 8),
+                  Pill(r'+$100', height: 32, onTap: () => vm.sumar(100)),
+                  const SizedBox(width: 8),
+                  Pill(r'+$500', height: 32, onTap: () => vm.sumar(500)),
+                  const SizedBox(width: 8),
+                  Pill('Borrar', height: 32, onTap: vm.borrar),
                 ]),
               ]),
             ),
