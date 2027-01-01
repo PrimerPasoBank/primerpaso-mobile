@@ -1,27 +1,54 @@
-﻿# PrimerPaso Mobile
+# PrimerPaso Mobile
 
-La app usa el backend de PrimerPaso para el registro, el ingreso por código de correo, el perfil, el saldo y los movimientos.
+Flutter app for PrimerPaso: sign-up, sign-in, profile, balance and transactions,
+using the same API as the web app.
 
-## Desarrollo
+## Run it (for the jury)
 
-Inicia el backend con `npm run dev` en `primerpaso-backend` y ejecuta `flutter run` en este repositorio. El emulador de Android usa `http://10.0.2.2:3100` y los demás destinos de desarrollo usan `http://localhost:3100`.
+You need [Flutter](https://docs.flutter.dev/get-started/install) (Dart 3.14 or
+newer) and an Android emulator.
 
-Para un teléfono físico o una compilación de publicación, indica la URL HTTPS del backend.
+**1. Start the API** following the
+[backend steps](https://github.com/PrimerPasoBank/primerpaso-backend#run-it-for-the-jury).
+
+**2. Run the app** (with the emulator open)
+
+```sh
+git clone https://github.com/PrimerPasoBank/primerpaso-mobile.git
+cd primerpaso-mobile
+flutter pub get
+flutter run
+```
+
+**3. Sign in** with `carlos@primerpaso.test` and the password in `README.txt` in the
+[Drive folder](https://drive.google.com/drive/folders/10z6VcMzWkpR8wzvzT1bnrTJo89CmB-zS?usp=sharing).
+
+The emulator reaches the API at `http://10.0.2.2:3100` on its own. Operator and
+admin accounts only work on the web. The passkey money account is activated on
+the web.
+
+## Physical phone or release build
+
+Pass the HTTPS address of the API:
 
 ```sh
 flutter run --dart-define=BACKEND_URL=https://api.example.com
 ```
 
-Para recibir códigos por correo, configura las plantillas de confirmación de registro e ingreso de Supabase para que incluyan `{{ .Token }}`. Si el backend exige Turnstile, los formularios de correo móviles todavía necesitan integrar el desafío.
+## Email codes
 
-## Google en Android e iOS
+For sign-up and sign-in codes, the Supabase email templates must include
+`{{ .Token }}`. If the API requires Turnstile, the mobile email forms still need
+the challenge.
 
-- Habilita Google en el proyecto de Supabase que usa el backend. Usa el ID del cliente OAuth de tipo web en `GOOGLE_WEB_CLIENT_ID`.
-- En Android, registra la combinación del identificador de aplicación y el SHA-1 de la firma en Google Cloud.
-- En iOS, pasa `GOOGLE_IOS_CLIENT_ID` y registra el esquema del ID de cliente invertido en los URL Types de Runner.
+## Google sign-in (optional)
+
+- Enable Google in the Supabase project the API uses, and put the **web** OAuth
+  client ID in `GOOGLE_WEB_CLIENT_ID`.
+- Android: register the application ID and signing SHA-1 in Google Cloud.
+- iOS: pass `GOOGLE_IOS_CLIENT_ID` and register the reversed client ID scheme in
+  Runner's URL Types.
 
 ```sh
-flutter run --dart-define=BACKEND_URL=https://api.example.com --dart-define=GOOGLE_WEB_CLIENT_ID=ID_WEB.apps.googleusercontent.com
+flutter run --dart-define=GOOGLE_WEB_CLIENT_ID=WEB_ID.apps.googleusercontent.com
 ```
-
-Las cuentas sin una cuenta de dinero activada pueden ingresar y consultar su perfil. La activación con passkey se hace desde la web.
